@@ -3,7 +3,7 @@
  const app=document.getElementById('app'),nav=document.getElementById('nav'),U=Telas,E=Estado;
  let data,segment='Todos',query='',last='',installPrompt,zoom=1;
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- function filter(){const target=document.getElementById('catalogo');if(!target)return;const fav=target.dataset.favorites==='true';const list=data.modelos.items.filter(m=>(E.premium()||(!m.embreve&&m.n<=45))&&(segment==='Todos'||m.segment===segment)&&norm(m.title).includes(norm(query))&&(!fav||E.get().favoritos.includes('modelos/'+m.n)));target.innerHTML=list.map(m=>U.card(m)).join('')||'<p class="vazio">Nenhum modelo encontrado.</p>';document.getElementById('contagem').textContent=list.length+' modelos';}
+ function filter(){const target=document.getElementById('catalogo');if(!target)return;const fav=target.dataset.favorites==='true';const list=data.modelos.items.filter(m=>(E.premium()||E.tem('basico')||(!m.embreve&&m.n<=45))&&(segment==='Todos'||m.segment===segment)&&norm(m.title).includes(norm(query))&&(!fav||E.get().favoritos.includes('modelos/'+m.n)));target.innerHTML=list.map(m=>U.card(m)).join('')||'<p class="vazio">Nenhum modelo encontrado.</p>';document.getElementById('contagem').textContent=list.length+' modelos';}
  function render(){if(!data)return;const route=location.hash.slice(1)||'inicio';let html,active=route;
   if(!E.acesso())html=U.gate();
   else if(route==='inicio')html=U.home(data);
