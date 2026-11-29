@@ -1,0 +1,35 @@
+/* Apenas os seis bónus; o tema e o movimento existentes mantêm-se. */
+.bonus-cover{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#f8dfd9,#fff4de);color:#713e44;overflow:hidden}
+.bonus-cover>span{font-size:58px}.bonus-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bonus-tone-1{background:linear-gradient(135deg,#dce9dc,#faf5e8)}.bonus-tone-2{background:linear-gradient(135deg,#f5e5ba,#fff9eb)}.bonus-tone-3{background:linear-gradient(135deg,#e9ddd5,#f9e5df)}
+.bonus-banner>.bonus-cover{width:35%;flex:none}.bonus-banner .bonus-cover span{padding:0;font-size:44px}
+.bonus-content{min-width:0}.bonus-personal{margin-top:20px}.bonus-content .form-grid>*{min-width:0}.bonus-content input{min-width:0}.bonus-content .caption{border-top:1px solid var(--line);padding:18px 0;margin-top:14px}
+.bonus-content .fatos{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.bonus-content .fatos dd{font-size:22px}
+.print-page{margin-top:20px;background:#fffdf8;border:1px solid var(--line);padding:12px;border-radius:12px;color:#493b33}
+.print-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.print-grid>*{min-width:0;overflow-wrap:anywhere}
+.catalogue-head{margin-bottom:16px}.catalogue-head h2{font-size:19px}.catalogue-head p{margin-top:10px;white-space:pre-wrap}
+.catalogue-model{padding:8px;border:1px solid #ddd2be;border-radius:8px;text-align:center}.catalogue-model img{width:100%;height:190px;object-fit:contain}.catalogue-model p{font-size:12px;line-height:1.4;margin-top:8px}
+.thanks-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:240px;padding:16px;text-align:center;border:1px solid #cdbb8e;border-radius:10px;background:#f8e6e1;color:#74424b}
+.thanks-card:nth-child(even){background:#e4ebdf;color:#405844}.thanks-card:nth-child(3){background:#fcf4df;color:#725f35}.thanks-card h2{font-size:20px}.thanks-card p{font-size:13px}.thanks-card strong{font-size:13px;white-space:pre-wrap}.decoration svg{width:42px;height:42px}
+.stickers .print-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.sticker{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #cc9d9d;border-radius:50%;background:#f8e6e1;color:#74424b;padding:5px;overflow:hidden}
+.sticker svg{width:22%;height:22%;flex-shrink:0}.sticker p{font-size:8px;line-height:1.25;margin:3px 0}.sticker small{font-size:6px;line-height:1.15;max-width:100%;white-space:pre-wrap}
+.sticker-1{border-radius:14%}.sticker-2{border-style:dashed;border-width:2px}.sticker-3{border-radius:28% 8%}
+.tone-1{background:#e4ebdf;color:#405844;border-color:#a3b59b}.tone-2{background:#fcf4df;color:#725f35;border-color:#cdbb8e}.tone-3{background:#f6eee4;color:#715343;border-color:#c5b496}
+@media(min-width:520px){.sticker p{font-size:11px}.sticker small{font-size:8px}.thanks-card p{font-size:16px}}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+ html,body{background:white!important;color:#302820!important;margin:0!important;padding:0!important;min-height:0!important}
+ body:has(#bonus-print)>:not(#app),#app .topo,#app .no-print,#app .voltar{display:none!important}
+ body:has(#bonus-print) #app{max-width:none!important;width:190mm!important;padding:0!important;margin:0!important}
+ #app:has(#bonus-print)>.view{animation:none!important;transform:none!important;opacity:1!important}
+ #bonus-print{width:190mm;margin:0;padding:0;font-family:'Segoe UI',sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #bonus-print .print-page{width:190mm;height:276mm;margin:0!important;padding:0!important;border:0!important;border-radius:0;break-after:page;page-break-after:always;break-inside:avoid}
+ #bonus-print .print-page:last-child{break-after:auto;page-break-after:auto}
+ .catalogue-head{height:25mm;margin:0 0 5mm}.catalogue-head h2{font:700 15pt/1.2 'Segoe UI',sans-serif;letter-spacing:0}.catalogue-head p{font-size:11pt;line-height:1.2;margin-top:3mm;overflow-wrap:anywhere}
+ .catalogue .print-grid{height:244mm;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:4mm}
+ .catalogue-model{padding:2mm;break-inside:avoid}.catalogue-model img{height:59mm;width:100%;object-fit:contain}.catalogue-model p{font:9pt/1.25 'Segoe UI',sans-serif;margin-top:2mm}
+ .thanks .print-grid{height:270mm;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:6mm}
+ .thanks-card{height:132mm;min-height:0;padding:9mm;gap:6mm;break-inside:avoid}.thanks-card h2{font:700 20pt/1.2 'Segoe UI',sans-serif}.thanks-card p{font:13pt/1.5 'Segoe UI',sans-serif}.thanks-card strong{font-size:12pt}.decoration svg{width:15mm;height:15mm}
+ .stickers .print-grid{height:274mm;grid-template-columns:repeat(5,36mm);grid-template-rows:repeat(8,32.5mm);gap:2mm 2.5mm;align-items:center;justify-items:center}
+ .sticker{width:32.5mm;height:32.5mm;aspect-ratio:auto;padding:2mm;break-inside:avoid}.sticker svg{width:7mm;height:7mm}.sticker p{font:8pt/1.15 'Segoe UI',sans-serif;margin:1mm 0}.sticker small{font:6pt/1.1 'Segoe UI',sans-serif}
+}

@@ -39,6 +39,7 @@ window.Estado = (() => {
       }
       state.email=email;state.extras=[...new Set([...state.extras,key])];save();return true;
     },
+    guardarBonus(value){state.bonus={...(state.bonus||{}),...value};save();},
     toggle(key,id){const a=state[key]; const n=a.indexOf(id); if(n<0)a.push(id);else a.splice(n,1);save();},
     sair(){state.email='';state.direitos=[];state.provisoria=null;state.extras=[];save();},
     checkout(key){const value=CONFIG.ADDONS[key].checkout;if(value.startsWith('#'))return value;const url=new URL(value,location.href);if(state.email)url.searchParams.set('email',state.email);return url.href;}

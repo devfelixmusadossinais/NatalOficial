@@ -13,9 +13,11 @@
   else if(route==='upgrade')html=U.top()+U.upgrade();
   else if(route.startsWith('colecao/')){html=U.collection(data,route.split('/')[1]);active='vitrine';}
   else if(/^(modelo|pagina|ficha)\//.test(route)){const [mode,key,n]=route.split('/');html=U.reader(data,key,+n,mode==='pagina',mode==='ficha');active=key==='modelos'?'modelos':'vitrine';zoom=1;}
-  else if(route==='tamanhos'||route.startsWith('bonus/')){html=E.premium()?U.maintenance(route==='tamanhos'?'Tabela de 3 tamanhos (1,5 m, 2 m, 3 m)':U.bonusNames[+route.split('/')[1]]):U.upgrade();active='bonus';}
+  else if(route.startsWith('bonus/')){html=E.premium()?Bonus.render(Number(route.split('/')[1]),data):U.top()+U.upgrade();active='bonus';}
+  else if(route==='tamanhos'){html=E.premium()?U.maintenance('Tabela de 3 tamanhos (1,5 m, 2 m, 3 m)'):U.upgrade();active='bonus';}
   else html=U.top()+U.upgrade();
   app.innerHTML='<div class="'+(route!==last?'view':'')+'">'+html+'</div>';nav.hidden=!E.acesso();
+  Bonus.covers();
   nav.innerHTML=[['inicio','home','Início'],['modelos','grid','Modelos'],['favoritos','heart','Favoritos'],['bonus','gift','Bónus'],['vitrine','bag','Vitrine']].map(([r,i,t])=>`<a href="#${r}" ${active===r?'aria-current="page"':''}>${U.ico(i)}${t}</a>`).join('');
   if(document.getElementById('busca')){document.getElementById('busca').value=query;document.querySelectorAll('[data-segment]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.segment===segment));filter();}
   if(last!==route){window.scrollTo(0,0);app.focus({preventScroll:true});}last=route;
